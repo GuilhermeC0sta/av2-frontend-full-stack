@@ -1,53 +1,81 @@
-# Controle de Gastos
+# Controle de Gastos — Frontend
 
-Aplicação web para gerenciar receitas e despesas pessoais, desenvolvida como projeto da AV1 do curso OxeTech Full Stack.
+Frontend do projeto **Controle de Gastos**, desenvolvido como Projeto Final do curso OxeTech Full Stack. É a evolução do projeto de frontend da avaliação anterior (AV1): agora, em vez de guardar os dados apenas na memória, ele consome uma **API REST** com autenticação e persistência em banco de dados.
 
-## Tema escolhido
+Cada usuário faz login e gerencia suas próprias **receitas e despesas**, com totais de receitas, despesas e saldo atualizados em tempo real.
 
-**Controle de Gastos** — permite lançar receitas e despesas, visualizar o saldo total e organizar os lançamentos por categoria.
+- **Backend do projeto (API):** [av2-backend-full-stack](https://github.com/GuilhermeC0sta/av2-backend-full-stack)
 
 ## Funcionalidades
 
-- Adicionar lançamentos com descrição, valor, categoria e tipo (receita ou despesa)
-- Remover lançamentos da lista
-- Visualizar totais de receitas, despesas e saldo em tempo real
-- Validação de campos: não é possível adicionar item com campos vazios ou valor inválido
+- Cadastro e login de usuários (autenticação por token JWT)
+- Listar, adicionar, **editar** e remover lançamentos (CRUD completo consumindo a API)
+- Totais de receitas, despesas e saldo calculados automaticamente
+- Sessão protegida: sem token válido, o usuário é redirecionado para a tela de login
+- Tratamento de **401/403**: quando o token expira, a sessão é encerrada e o login é exibido novamente
 
-## Tecnologias utilizadas
+## Tecnologias
 
-- **HTML5** — estrutura semântica (`header`, `main`, `footer`, `section`, `article`)
-- **CSS3** — Flexbox, variáveis CSS, media queries e responsividade
-- **Bootstrap 5** — sistema de Grid, cards, botões, alertas e formulários
-- **JavaScript** — manipulação de DOM (adicionar, remover e validar itens)
+- **HTML5** — estrutura semântica
+- **CSS3** + **Bootstrap 5** — layout responsivo
+- **JavaScript (Fetch API)** — consumo da API REST e manipulação do DOM
 
 ## Estrutura de arquivos
 
 ```
-controle-de-gastos/
-├── index.html
+av2-frontend-full-stack/
+├── index.html          # aplicação (lista e formulário de lançamentos)
+├── login.html          # tela de login e cadastro
 ├── css/
 │   └── style.css
-├── js/
-│   └── app.js
-└── README.md
+└── js/
+    ├── api.js          # URL da API, sessão (token) e wrapper de fetch (trata 401/403)
+    ├── auth.js         # lógica da tela de login/cadastro
+    └── app.js          # lógica da aplicação (CRUD consumindo a API)
 ```
 
-## Como executar
+## Configuração da URL da API
 
-1. Clone ou baixe este repositório
-2. Abra o arquivo `index.html` no navegador
-3. Não é necessário instalar dependências — o Bootstrap é carregado via CDN
+O arquivo `js/api.js` define para onde as requisições são enviadas:
 
-## Requisitos atendidos (AV1)
+- Em **localhost** aponta para `http://localhost:3000` (backend rodando na sua máquina).
+- Em **produção** aponta para a URL da API publicada no Render.
 
-| Critério | Implementação |
-|----------|---------------|
-| HTML semântico | `header`, `main`, `footer`, `section`, `article` |
-| CSS com Flexbox | Layout do header, lista e itens com `display: flex` |
-| Responsividade | Media queries em 768px e 480px, `flex-wrap` nos itens |
-| Bootstrap | Grid (`row`/`col`), cards, botões, alertas e formulários |
-| JavaScript DOM | Adicionar, remover e validar lançamentos dinamicamente |
+Ao publicar, ajuste a URL de produção em `js/api.js` para a URL real do seu backend no Render:
+
+```js
+const API_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:3000"
+    : "https://SUA-API.onrender.com"; // <-- troque pela URL do seu backend
+```
+
+## Como rodar o projeto do zero (local)
+
+Pré-requisitos: o **backend** rodando localmente (veja o README do repositório da API) e um servidor estático simples.
+
+1. Suba o backend em `http://localhost:3000` (siga o README de [av2-backend-full-stack](https://github.com/GuilhermeC0sta/av2-backend-full-stack)).
+
+2. Sirva o frontend. A forma mais simples é usar a extensão **Live Server** do VS Code:
+   - Abra a pasta no VS Code, clique com o botão direito em `login.html` e escolha **"Open with Live Server"** (geralmente sobe em `http://127.0.0.1:5500`).
+
+3. No backend, garanta que a variável `CORS_ORIGIN` do `.env` seja igual à origem do frontend (ex.: `http://127.0.0.1:5500`).
+
+4. Acesse `login.html`, faça login com o usuário de teste (ou cadastre um novo) e comece a usar.
+
+## Usuário de teste
+
+- **Email:** `teste@teste.com`
+- **Senha:** `teste123`
+
+(Criado pelo script `db/seed.js` no backend. O cadastro de novos usuários também funciona normalmente.)
+
+## Deploy
+
+- Frontend publicado na **Vercel**.
+- Backend publicado no **Render**.
 
 ## Autor
 
-Projeto desenvolvido para o curso de Full Stack — OxeTech Academy.
+Guilherme Costa — Projeto Final do curso OxeTech Full Stack.
